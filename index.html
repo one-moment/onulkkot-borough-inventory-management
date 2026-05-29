@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>보로플라워마켓 발주</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>보로플라워마켓 발주</h1>
+          <p id="stockDate">재고 기준일 확인 중</p>
+        </div>
+        <div class="status-pill" id="availableSummary">발주 가능 0개</div>
+      </header>
+
+      <nav class="tabs" aria-label="발주 메뉴">
+        <button class="tab is-active" data-view="order" type="button">발주 입력</button>
+        <button class="tab" data-view="stock" type="button">재고현황</button>
+        <button class="tab" data-view="received" type="button">접수내역</button>
+      </nav>
+
+      <main>
+        <section class="view is-active" id="orderView">
+          <form class="order-form" id="orderForm">
+            <div class="field-row">
+              <label>
+                지점
+                <select id="branch" required>
+                  <option value="1호">1호</option>
+                  <option value="2호">2호</option>
+                  <option value="3호">3호</option>
+                  <option value="4호">4호</option>
+                </select>
+              </label>
+              <label>
+                담당자
+                <input id="owner" autocomplete="name" placeholder="이름" required />
+              </label>
+            </div>
+
+            <label>
+              품목 검색
+              <input id="search" placeholder="예: 장미, 리시안셔스, 핑크" />
+            </label>
+
+            <label>
+              품목
+              <select id="item" required></select>
+            </label>
+
+            <div class="item-preview" id="itemPreview"></div>
+
+            <div class="field-row">
+              <label>
+                신청수량
+                <input id="qty" type="number" min="1" step="1" required />
+              </label>
+              <label>
+                배송 희망일
+                <input id="deliveryDate" type="date" required />
+              </label>
+            </div>
+
+            <label>
+              요청사항
+              <textarea id="memo" rows="3" placeholder="배송/포장 요청사항"></textarea>
+            </label>
+
+            <div class="validation-box" id="validationBox"></div>
+
+            <button class="primary-action" id="submitButton" type="submit">발주 접수</button>
+          </form>
+        </section>
+
+        <section class="view" id="stockView">
+          <div class="stock-toolbar">
+            <input id="stockSearch" placeholder="재고 품목 검색" />
+            <select id="stockFilter">
+              <option value="all">전체</option>
+              <option value="available">발주 가능</option>
+              <option value="low">소량</option>
+              <option value="soldout">품절</option>
+              <option value="caution">주의</option>
+            </select>
+          </div>
+          <div class="stock-list" id="stockList"></div>
+        </section>
+
+        <section class="view" id="receivedView">
+          <div class="received-header">
+            <strong>접수된 발주</strong>
+            <button class="secondary-action" id="downloadCsv" type="button">CSV 다운로드</button>
+          </div>
+          <div class="order-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>접수시각</th>
+                  <th>지점</th>
+                  <th>담당자</th>
+                  <th>품목</th>
+                  <th>수량</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody id="receivedRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
