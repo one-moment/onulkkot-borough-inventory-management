@@ -42,7 +42,20 @@ powershell -ExecutionPolicy Bypass -File .\scripts\serve_static.ps1 -Root . -Por
 ## 다음 단계
 
 1. GitHub 새 리포지토리에 이 폴더 전체 업로드
-2. GitHub Pages 또는 Apps Script 웹앱 중 테스트 배포 방식 선택
-3. 테스트용 Google Sheet에 `재고현황`, `발주접수`, `지점별 발주서` 탭 생성
-4. `apps-script/Code.gs`를 Apps Script 프로젝트에 붙여넣고 웹앱 배포
-5. 실제 재고 차감/동시 발주 충돌 방지 로직 보강
+2. 테스트용 Google Spreadsheet 생성
+3. `apps-script/Code.gs`의 `SHEET_ID`를 테스트 스프레드시트 ID로 변경
+4. Apps Script에서 `setupTestDatabase()`를 1회 실행해 테스트 DB 탭 생성
+5. 웹앱으로 배포해 테스트 URL 발급
+
+## 테스트 DB와 Apps Script
+
+테스트 DB 구조는 [docs/google-sheets-schema.md](docs/google-sheets-schema.md)에 정리되어 있습니다.
+
+Apps Script 배포 절차는 [docs/web-app-deployment.md](docs/web-app-deployment.md)에 정리되어 있습니다.
+
+백엔드 함수는 [apps-script/Code.gs](apps-script/Code.gs)에 준비되어 있습니다.
+
+- `setupTestDatabase()`: 테스트 DB 탭 생성 및 샘플 재고 입력
+- `getInventory()`: 재고현황과 미처리 접수 수량을 반영한 발주 가능 재고 조회
+- `submitOrder()`: 재고 부족/특이사항 품목 차단 후 발주 접수
+- `getOrdersByBranch()`: 지점별 접수 내역 조회
